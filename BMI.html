@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Precision BMI Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(31, 42, 68, 0.65);
+            --primary: #00e5ff;
+            --text-gray: #a0aec0;
+            --white: #ffffff;
+            --danger: #ff4d4d;
+            --accent: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at center, #111a2e 0%, var(--bg-dark) 75%);
+            color: var(--white);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            display: inline-block;
+            margin-bottom: 30px;
+            text-decoration: none;
+            color: var(--primary);
+            background: rgba(0, 229, 255, 0.03);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header-section h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 50%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-section h1 span {
+            color: var(--primary);
+        }
+
+        .header-section .subtitle {
+            color: var(--text-gray);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .box,
+        .chart-container,
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .box:hover,
+        .chart-container:hover,
+        .info-card:hover {
+            border-color: rgba(0, 229, 255, 0.35);
+            box-shadow: 0 25px 45px rgba(0, 229, 255, 0.1);
+        }
+
+        .chart-container {
+            height: 400px;
+            position: relative;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            background: rgba(11, 19, 32, 0.6);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+            background: rgba(11, 19, 32, 0.8);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .calc {
+            background: var(--primary);
+            color: #0b1320;
+            box-shadow: 0 4px 12px rgba(0, 229, 255, 0.2);
+        }
+
+        .calc:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.4);
+        }
+
+        .clear {
+            background: rgba(255, 77, 77, 0.05);
+            color: var(--danger);
+            border: 1px solid rgba(255, 77, 77, 0.25);
+        }
+
+        .clear:hover {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px dashed rgba(0, 229, 255, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        h3 {
+            color: var(--white);
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #e2e8f0;
+        }
+
+        .highlight {
+            background: rgba(0, 229, 255, 0.06);
+        }
+
+        .highlight td {
+            color: var(--primary);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+        }
+
+        .info-content::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .info-content::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .main-grid,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-section h1 {
+                font-size: 2rem;
+            }
+
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="back-btn" href="../home/home.html">← Back</a>
+
+
+
+
+    <div class="container">
+
+        <div class="header-section">
+            <h1>Elevate Your Awareness: <br><span>The Precision BMI Tool</span></h1>
+            <p class="subtitle">Analyze your health metrics with accuracy and visualize your body mass index.</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="box">
+                <input type="text" id="name" placeholder="Full Name">
+                <div style="display:flex; gap:10px;">
+                    <input type="number" id="age" placeholder="Age">
+                    <select id="gender">
+                        <option value="">Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <input type="number" id="height" placeholder="Height (cm)">
+                <input type="number" id="weight" placeholder="Weight (kg)">
+
+                <div class="btn-group">
+                    <button class="calc" onclick="calculateBMI()">Analyze Now</button>
+                    <button class="clear" onclick="clearFields()">Reset</button>
+                </div>
+
+                <div id="result"></div>
+            </div>
+
+            <div class="chart-container">
+                <h3>BMI chart for adults</h3>
+                <canvas id="bmiChart"></canvas>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>BMI Table for Adults</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classification</th>
+                            <th>BMI Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Severe Thinness</td>
+                            <td>&lt; 16</td>
+                        </tr>
+                        <tr>
+                            <td>Moderate Thinness</td>
+                            <td>16 - 17</td>
+                        </tr>
+                        <tr>
+                            <td>Mild Thinness</td>
+                            <td>17 - 18.5</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>Normal</td>
+                            <td>18.5 - 25</td>
+                        </tr>
+                        <tr>
+                            <td>Overweight</td>
+                            <td>25 - 30</td>
+                        </tr>
+                        <tr>
+                            <td>Obese Class I</td>
+                            <td>30 - 35</td>
+                        </tr>
+                        <tr>
+                            <td>Obese Class II</td>
+                            <td>35 - 40</td>
+                        </tr>
+                        <tr>
+                            <td>Obese Class III</td>
+                            <td>&gt; 40</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-card">
+                <h3>Health Insights & Risks</h3>
+                <div class="info-content" style="max-height: 450px; overflow-y: auto; padding-right: 10px;">
+
+                    <h4 style="color: var(--danger); margin-top: 5px;">Risks Associated with Overweight</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-gray);">According to the CDC, risks include:</p>
+                    <ul style="font-size: 0.8rem; color: var(--text-gray); padding-left: 20px;">
+                        <li>High blood pressure & Stroke</li>
+                        <li>High LDL cholesterol & Low HDL cholesterol</li>
+                        <li>Type II diabetes & Coronary heart disease</li>
+                        <li>Gallbladder disease & Osteoarthritis</li>
+                        <li>Sleep apnea and breathing problems</li>
+                        <li>Certain cancers (breast, colon, kidney, etc.)</li>
+                        <li>Mental illnesses like clinical depression and anxiety</li>
+                        <li>Increased risk of mortality</li>
+                    </ul>
+
+                    <h4 style="color: #ffcc00; margin-top: 20px;">Risks Associated with Underweight</h4>
+                    <ul style="font-size: 0.8rem; color: var(--text-gray); padding-left: 20px;">
+                        <li>Malnutrition, vitamin deficiencies, anemia</li>
+                        <li>Osteoporosis (bone weakness)</li>
+                        <li>Decrease in immune function</li>
+                        <li>Growth issues (in children & teenagers)</li>
+                        <li>Reproductive issues & hormonal imbalances</li>
+                        <li>Increased risk of mortality</li>
+                    </ul>
+
+                    <h4 style="color: var(--primary); margin-top: 20px;">Limitations of BMI</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-gray);">
+                        BMI is an estimate and cannot take body composition into account:
+                    </p>
+                    <ul style="font-size: 0.8rem; color: var(--text-gray); padding-left: 20px;">
+                        <li><strong>In Adults:</strong> Doesn't distinguish between muscle and fat. Muscle is heavier.
+                        </li>
+                        <li><strong>Athletes:</strong> May have high BMI due to muscle mass.</li>
+                        <li><strong>Women & Seniors:</strong> Fat distribution varies by age and sex.</li>
+                        <li><strong>Children:</strong> BMI is influenced by height and maturation levels.</li>
+                    </ul>
+
+                    <p style="font-size: 0.75rem; color: var(--primary); font-style: italic; margin-top: 15px;">
+                        * BMI is fairly indicative for 90-95% of the population.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../storagee.js"></script>
+    <script defer src="prc.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <link rel="stylesheet" href="proff.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="back" href="../home/home.html">← Back</a>
+      <h1>User Profile</h1>
+    </header>
+
+    <section class="profile-card">
+      <div class="avatar-box">
+        <img id="profilePhoto" src="profile_images/avatar.svg" alt="Profile photo">
+      </div>
+      <div class="profile-name">
+        <h2 id="profileName">User Name</h2>
+        <button id="editBtn" type="button">Edit Profile</button>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>Personal Info</h2>
+      <div class="info-row"><span>Name</span><strong id="infoName">Not set</strong></div>
+      <div class="info-row"><span>Age</span><strong id="infoAge">Not set</strong></div>
+      <div class="info-row"><span>Gender</span><strong id="infoGender">Not set</strong></div>
+      <div class="info-row"><span>Height</span><strong id="infoHeight">- cm</strong></div>
+      <div class="info-row"><span>Weight</span><strong id="infoWeight">- kg</strong></div>
+    </section>
+
+    <section class="gallery-card">
+      <h2>Select Profile Picture</h2>
+      <div id="avatarGrid" class="avatar-grid"></div>
+    </section>
+  </div>
+
+  <script src="../storagee.js"></script>
+  <script src="prof.js"></script>
+</body>
+</html>

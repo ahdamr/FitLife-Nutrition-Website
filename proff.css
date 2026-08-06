@@ -1,0 +1,155 @@
+﻿:root {
+  --primary: #00e5ff;
+  --accent: #22c55e;
+  --bg-dark: #0b1320;
+  --card-bg: #1f2a44;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: rgba(255,255,255,0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text);
+}
+
+.page {
+  width: min(95%, 760px);
+  margin: 24px auto 40px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  font-size: 1.8rem;
+}
+
+.back {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.profile-card,
+.info-card,
+.gallery-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.avatar-box {
+  width: 140px;
+  height: 140px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(0,229,255,0.12), rgba(34,197,94,0.12));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.avatar-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-name h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.profile-name button {
+  width: fit-content;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #0b1320;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.info-card h2,
+.gallery-card h2 {
+  margin: 0 0 18px;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row span {
+  color: var(--text-muted);
+}
+
+.info-row strong {
+  color: var(--text);
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+}
+
+.avatar-option {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  background: #0b1320;
+}
+
+.avatar-option:hover,
+.avatar-option.active {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.avatar-option img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}

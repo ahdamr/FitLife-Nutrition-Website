@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- Save prompt removed: auto-save now stores profile and health stats -->
+
+    <div class="onboarding-wrapper">
+
+        <div class="progress-sidebar">
+            <div class="logo">FitNutri <span>Pro</span></div>
+            <ul class="progress-steps">
+                <li class="step active" data-step="1">1. Account and goals</li>
+                <li class="step" data-step="2">2. Physical measurements</li>
+                <li class="step" data-step="3">3. Health condition and allergies</li>
+                <li class="step" data-step="4">4. Sports and daily style</li>
+            </ul>
+        </div>
+
+        <div class="form-content-area">
+            <form id="onboardingForm" novalidate>
+
+                <div class="form-step step-1 active">
+                    <h2 class="gradient-title">Welcome! Let's start by defining your main goals.</h2>
+                    <p class="step-desc">This data helps us calculate the initial calories for your file.</p>
+
+                    <div class="input-group">
+                        <label>fullName</label><span class="required-star">*</span></label>
+                        <input type="text" id="fullName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>The main objective to be achieved</label><span class="required-star">*</span></label>
+                        <div class="cards-selector-grid">
+                            <label class="select-card">
+                                <input type="radio" name="mainGoal" value="lose_fat" checked>
+                                <span class="card-box">
+                                    <span class="icon">📉</span>
+                                    <strong>Fat loss and body toning</strong>
+                                    <small>A carefully planned calorie deficit while preserving muscle mass.</small>
+                                </span>
+                            </label>
+                            <label class="select-card">
+                                <input type="radio" name="mainGoal" value="gain_weight">
+                                <span class="card-box">
+                                    <span class="icon">📈</span>
+                                    <strong>Weight gain and bulking</strong>
+                                    <small>A healthy calorie surplus for building muscle and treating thinness</small>
+                                </span>
+                            </label>
+                            <label class="select-card">
+                                <input type="radio" name="mainGoal" value="maintain">
+                                <span class="card-box">
+                                    <span class="icon">⚖️</span>
+                                    <strong>Weight stabilization and improved health</strong>
+                                    <small>A perfect balance to maintain current fitness</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn-next" onclick="validateAndNext(1, 2)">Follow-up and next step
+                            &larr;</button>
+                    </div>
+                </div>
+
+                <div class="form-step step-2">
+                    <h2 class="gradient-title">Current body measurements</h2>
+                    <p class="step-desc">Let's delve into the specifics of calculating basal metabolic rate.(BMR).</p>
+                    <div id="formError" class="form-error" aria-live="polite"></div>
+
+                    <div class="grid-2-col">
+                        <div class="input-group">
+                            <label>Age (in years)</label><span class="required-star">*</span></label>
+                            <input type="number" id="age" value="25" min="10" max="100" required>
+                        </div>
+                        <div class="input-group">
+                            <label>gender <span class="required-star">*</span></label>
+                            <select id="gender" required>
+                                <option value="male">male</option>
+                                <option value="female">female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-3-col">
+                        <div class="input-group">
+                            <label>Current length (cm)</label><span class="required-star">*</span></label>
+                            <input type="number" id="height" min="50" max="250" placeholder="examble: 175" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Current weight (kg)</label><span class="required-star">*</span></label>
+                            <input type="number" id="currentWeight" value="80" min="40" max="270" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Target weight to reach</label>
+                            <input type="number" id="targetWeight" min="40" max="270" placeholder="examble: 70">
+                        </div>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn-prev" onclick="prevStep(1)">&rarr; the previous</button>
+                        <button type="button" class="btn-next" onclick="validateAndNext(2, 3)">Follow-up and next step
+                            &larr;</button>
+                    </div>
+                </div>
+
+                <div class="form-step step-3">
+                    <h2 class="gradient-title">Medical file and food preferences</h2>
+                    <p class="step-desc">>In order to design a completely safe diet that is free from any allergens.</p>
+
+                    <div class="input-group">
+                        <label>Do you suffer from any chronic illnesses? (You can select multiple)</label>
+                        <div class="checkbox-tag-group">
+                            <label class="tag-item"><input type="checkbox" name="medical" value="diabetes"> 🩸
+                                Diabetes</label>
+                            <label class="tag-item"><input type="checkbox" name="medical" value="hypertension"> 🫀 blood
+                                pressure </label>
+                            <label class="tag-item"><input type="checkbox" name="medical" value="thyroid"> 🦋 Gland
+                                disorder</label>
+                            <label class="tag-item"><input type="checkbox" name="medical" value="none" checked> 👍There
+                                are no health problems</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foods that cause you allergies or that you would like to avoid</label>
+                        <div class="checkbox-tag-group">
+                            <label class="tag-item"><input type="checkbox" name="allergies" value="lactose"> 🥛
+                                lactose</label>
+                            <label class="tag-item"><input type="checkbox" name="allergies" value="gluten"> 🌾 gluten
+                            </label>
+                            <label class="tag-item"><input type="checkbox" name="allergies" value="nuts"> 🥜
+                                gluten</label>
+                            <label class="tag-item"><input type="checkbox" name="allergies" value="seafood"> 🐟 seafood
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Preferred diet followed</label>
+                        <select id="dietType">
+                            <option value="balanced">A normal balanced diet (all types of food)</option>
+                            <option value="keto">Keto diet (high fat, low carb)</option>
+                            <option value="vegetarian"> (Vegetarian)</option>
+                            <option value="high_protein"> (High Protein)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn-prev" onclick="prevStep(2)">&rarr; the previous</button>
+                        <button type="button" class="btn-next" onclick="validateAndNext(3, 4)">Follow-up and next step
+                            &larr;</button>
+                    </div>
+                </div>
+
+                <div class="form-step step-4">
+                    <h2 class="gradient-title">Lifestyle and physical activity</h2>
+                    <p class="step-desc">The final step is to determine the shape and level of your exercise routine and
+                        your daily calorie burn.</p>
+
+                    <div class="input-group">
+                        <label>Your usual daily activity level<span class="required-star">*</span></label>
+                        <select id="activityLevel" required>
+                            <option value="sedentary">Inactive (office work, very little movement)</option>
+                            <option value="light">Light activity (light walking 1-3 days a week)</option>
+                            <option value="moderate">Moderately active (exercise 3-5 days a week)</option>
+                            <option value="high">Very active (intense exercise, or strenuous physical work daily)
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Your favorite exercise location<span class="required-star">*</span></label>
+                        <div class="cards-selector-grid">
+                            <label class="select-card">
+                                <input type="radio" name="workoutPlace" value="home" checked>
+                                <span class="card-box">
+                                    <span class="icon">🏠</span>
+                                    <strong>Home exercises</strong>
+                                    <small>With body weight or simple tools like dumbbells</small>
+                                </span>
+                            </label>
+                            <label class="select-card">
+                                <input type="radio" name="workoutPlace" value="gym">
+                                <span class="card-box">
+                                    <span class="icon">🏢</span>
+                                    <strong>Gym exercises</strong>
+                                    <small>Use of all equipment, iron, and heavy weights</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn-prev" onclick="prevStep(3)">&rarr; the previous</button>
+                        <button type="submit" class="btn-submit">Create my sports and nutrition profile
+                            immediately</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <h2 class="gradient-title"> Your plan has been successfully created!</h2>
+            <div class="report-box" id="reportOutput"></div>
+            <button class="btn-close-modal" onclick="closeResultWindow()">Go to the main control panel</button>
+        </div>
+    </div>
+    <script src="../storagee.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>

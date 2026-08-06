@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calories Counter</title>
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary: #00e5ff;
+            --text-gray: #94a3b8;
+            --accent: #38bdf8;
+            --glow: rgba(0, 229, 255, 0.4);
+            --success: #00ff88;
+            --danger: #ff4a4a;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            background: radial-gradient(circle at center, #1e293b 0%, var(--bg-dark) 70%);
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem;
+            color: white;
+            position: relative;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.65rem 1rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 14px;
+            background: rgba(0, 229, 255, 0.06);
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s ease, background 0.2s ease;
+            margin-bottom: 1.2rem;
+            justify-self: start;
+            flex: 0 0 auto;
+            width: auto;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            padding: 2.5rem;
+            border-radius: 32px;
+            background: rgba(22, 32, 51, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .header-section {
+            grid-column: span 2;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.4rem;
+        }
+
+        .sub {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .left-column,
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.8rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 25px 50px -10px rgba(0, 229, 255, 0.12);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            outline: none;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .results {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            max-height: 240px;
+            overflow-y: auto;
+            background: #151f32;
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 16px;
+            z-index: 10;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .item {
+            padding: 14px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+            transition: all 0.2s ease;
+        }
+
+        .item:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-weight: 700;
+            padding-left: 18px;
+        }
+
+        .total {
+            text-align: center;
+            background: rgba(0, 229, 255, 0.03);
+            border: 1px solid rgba(0, 229, 255, 0.12);
+            padding: 1.8rem;
+            border-radius: 20px;
+        }
+
+        .error-message {
+            margin-top: 0.8rem;
+            color: var(--danger);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .total p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .total h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+            margin: 0.3rem 0;
+        }
+
+        .total .target {
+            font-size: 0.95rem;
+            color: #ffffff;
+            margin-top: 0.4rem;
+            text-transform: none;
+        }
+
+        .total #targetCalories {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .logs {
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .logs::-webkit-scrollbar,
+        .results::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .logs::-webkit-scrollbar-thumb,
+        .results::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .log {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: all 0.3s;
+        }
+
+        .log:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(3px);
+        }
+
+        .log b {
+            color: var(--success);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+        }
+
+        .quick-ref {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px dashed rgba(0, 229, 255, 0.25);
+        }
+
+        .ref-title {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            text-align: center;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .ref-section {
+            margin-bottom: 1rem;
+        }
+
+        .ref-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .ref-section h4 {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .ref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 15px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .ref-grid span {
+            position: relative;
+            padding-left: 12px;
+        }
+
+        .ref-grid span::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .article-header {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+        }
+
+        .article-text {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .article-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .science-box {
+            background: rgba(0, 229, 255, 0.02);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+        }
+
+        .science-title {
+            font-size: 1rem;
+            color: var(--warning);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .science-fact {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+        }
+
+        .science-fact:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .science-fact b {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.9rem;
+        }
+
+        .btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        button,
+        a {
+            flex: 1;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 14px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reset {
+            background: rgba(0, 229, 255, 0.06);
+            color: var(--primary);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+        }
+
+        .reset:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .back {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-gray);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .back:hover {
+            background: #ffffff;
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px #ffffff;
+            border-color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1.8rem;
+            }
+
+            .header-section {
+                grid-column: span 1;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+
+<body>
+
+
+
+
+    <div class="container">
+
+        <a href="../home/home.html" class="back-link">← Back</a>
+
+        <div class="header-section">
+            <h1>Calories Counter 🍎</h1>
+            <p class="sub">Track meals and control your daily intake</p>
+        </div>
+
+        <div class="left-column">
+            <div class="search-box">
+                <input type="text" id="foodSearch" placeholder="Search food...">
+                <div id="results" class="results"></div>
+            </div>
+
+            <div class="card-box total">
+                <p>Daily Total</p>
+                <h2><span id="total">0</span> kcal</h2>
+                <p class="target">Goal: <span id="targetCalories">--</span> kcal</p>
+                <p id="calorieError" class="error-message"></p>
+            </div>
+
+            <div id="logs" class="logs"></div>
+
+            <div class="btns">
+                <button class="reset" onclick="resetAll()">Reset Daily Progress</button>
+            </div>
+
+            <div class="card-box quick-ref">
+                <p class="ref-title">💡 Quick Calorie Reference (Per 100g)</p>
+
+                <div class="ref-section">
+                    <h4>Proteins</h4>
+                    <div class="ref-grid">
+                        <span>🍗 Chicken Breast: 165 kcal</span>
+                        <span>🥩 Lean Beef: 250 kcal</span>
+                        <span>🐟 Salmon Fillet: 200 kcal</span>
+                        <span>🥚 Whole Egg (1pc): 70 kcal</span>
+                    </div>
+                </div>
+
+                <div class="ref-section">
+                    <h4>Carbs & Grains</h4>
+                    <div class="ref-grid">
+                        <span>🍚 Cooked Rice: 130 kcal</span>
+                        <span>🥔 Boiled Potato: 87 kcal</span>
+                        <span>🍞 Brown Bread: 250 kcal</span>
+                        <span>🥣 Oats (Raw): 389 kcal</span>
+                    </div>
+                </div>
+
+                <div class="ref-section">
+                    <h4>Fruits & Snacks</h4>
+                    <div class="ref-grid">
+                        <span>🍌 Banana (1pc): 90 kcal</span>
+                        <span>🍎 Apple (1pc): 52 kcal</span>
+                        <span>🥜 Almonds (30g): 160 kcal</span>
+                        <span>🌴 Dates (1pc): 20 kcal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="card-box" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+                <div class="article-header">Understanding Calories & Energy Balance</div>
+                <p class="article-text">
+                    A calorie is a unit of energy that measures how much energy food provides to the body. To maintain,
+                    lose, or gain weight, understanding the principle of <b>Energy Balance</b> is essential. This is
+                    determined by the relationship between Calories In (food intake) and Calories Out (metabolism and
+                    physical activity).
+                </p>
+                <p class="article-text">
+                    When you consume more calories than your body burns, a calorie surplus occurs, leading to weight
+                    gain. Conversely, a calorie deficit forces the body to use stored fat for energy, resulting in
+                    weight loss. Tracking your daily meals ensures you stay aligned with your specific fitness goals
+                    precisely.
+                </p>
+            </div>
+
+            <div class="card-box science-box">
+                <p class="science-title">🔬 Nutrition Science Insights</p>
+
+                <div class="science-fact">
+                    <b>1. Thermic Effect of Food (TEF):</b>
+                    Protein requires more energy to digest than carbs or fats, burning up to 30% of its calories just
+                    during metabolism.
+                </div>
+
+                <div class="science-fact">
+                    <b>2. Energy Densities:</b>
+                    Fat provides 9 kcal per gram, while Carbohydrates and Proteins provide only 4 kcal per gram. Balance
+                    your macros wisely!
+                </div>
+
+                <div class="science-fact">
+                    <b>3. Glycemic Index (GI):</b>
+                    Complex carbs (like brown rice and oats) provide sustained energy and prevent insulin spikes,
+                    keeping fat storage minimal.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../storagee.js"></script>
+
+    <script>
+        let foods = [];
+        let total = 0;
+
+        async function loadFoods() {
+            const res = await fetch("foods.json");
+            const data = await res.json();
+            foods = data.foods;
+        }
+
+        document.getElementById("foodSearch").addEventListener("input", function () {
+            const val = this.value.toLowerCase();
+            const results = document.getElementById("results");
+            results.innerHTML = "";
+
+            if (val.length < 2) return;
+
+            const match = foods.filter(food =>
+                food.description.toLowerCase().includes(val)
+            );
+
+            if (match.length === 0) {
+                results.innerHTML = "<div class='item'>No food found</div>";
+                return;
+            }
+
+            match.slice(0, 8).forEach(food => {
+                const div = document.createElement("div");
+                div.className = "item";
+                div.innerHTML = `${food.description} - ${Math.round(food.calories)} kcal`;
+                div.onclick = () => addFood(food);
+                results.appendChild(div);
+            });
+        });
+
+        function displayCalorieError(message) {
+            document.getElementById('calorieError').innerText = message || '';
+        }
+
+        function addFood(food) {
+            const targetCalories = StorageManager.getTargetCalories();
+            const nextTotal = total + Math.round(food.calories);
+
+            if (targetCalories > 0 && nextTotal > targetCalories) {
+                displayCalorieError('This food would exceed your daily calorie target. Please choose a smaller portion or reset your progress.');
+                return;
+            }
+
+            total = nextTotal;
+            document.getElementById("total").innerText = total;
+            displayCalorieError('');
+            createLog(food);
+
+            const saved = StorageManager.getCalories();
+            saved.logs.push(food);
+            StorageManager.saveCalories(total, saved.logs);
+
+            document.getElementById("results").innerHTML = "";
+            document.getElementById("foodSearch").value = "";
+            console.log("Saving to storage...");
+        }
+
+        function resetAll() {
+            total = 0;
+            document.getElementById("total").innerText = 0;
+            document.getElementById("logs").innerHTML = "";
+            StorageManager.saveCalories(0, []);
+        }
+
+        loadFoods();
+
+        const saved = StorageManager.getCalories();
+        const targetCalories = StorageManager.getTargetCalories();
+
+        total = saved.total;
+        document.getElementById("total").innerText = total;
+        document.getElementById("targetCalories").innerText = targetCalories || 'Undefined';
+
+        saved.logs.forEach(food => {
+            createLog(food);
+        });
+
+        function createLog(food) {
+            const log = document.createElement("div");
+            log.className = "log";
+            log.innerHTML = `
+                <span>${food.description}</span>
+                <b>+${Math.round(food.calories)}</b>
+            `;
+            document.getElementById("logs").prepend(log);
+        }
+    </script>
+
+</body>
+
+</html>

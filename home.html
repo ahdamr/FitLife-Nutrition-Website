@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLife</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>FitLife</h2>
+
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="../dashboard/index.html">Dashboard</a></li>
+      <li><a href="../user_profile/profile.html" class="profile-link"><img id="navAvatar"
+            src="../user_profile/profile_images/avatar.svg" alt="User avatar" class="nav-avatar">Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+      <h1>Transform Your Body with Smart Nutrition</h1>
+      <p>Start your healthy journey today</p>
+
+      <button class="start-btn" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+        Start Now
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+
+    <h2>Features</h2>
+
+    <div class="cards">
+
+      <a href="../features/BMI.html" style="text-decoration: none; color: inherit;">
+        <div class="card hidden">
+          📊
+          <h3>BMI Calculator</h3>
+          <p>Know your body</p>
+        </div>
+      </a>
+
+      <a href="../features/calories.html" style="text-decoration: none; color: inherit;">
+        <div class="card hidden">
+          🔥
+          <h3>Calorie Counter</h3>
+          <p>Know your daily needs</p>
+        </div>
+      </a>
+
+      <a href="../features/exercises.html" style="text-decoration: none; color: inherit;">
+        <div class="card hidden">
+          🏋️
+          <h3>Workout Plans</h3>
+          <p>Custom exercises</p>
+        </div>
+      </a>
+
+      <a href="../features/tips.html" style="text-decoration: none; color: inherit;">
+        <div class="card hidden">
+          🍎
+          <h3>Nutrition Tips</h3>
+          <p>Healthy advice</p>
+        </div>
+      </a>
+
+      <a href="../features/water.html" style="text-decoration: none; color: inherit;">
+        <div class="card hidden">
+          💧
+          <h3>Water Tracker</h3>
+          <p>Stay hydrated</p>
+        </div>
+      </a>
+
+      <a href="../dashboard/index.html" style="text-decoration: none; color: inherit;">
+        <div class="card hidden">
+          📈
+          <h3>Progress</h3>
+          <p>Track your growth</p>
+        </div>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- Our Impact -->
+  <section class="impact">
+
+    <h2>Our Impact</h2>
+
+    <div class="impact-boxes">
+
+      <div class="box">
+        <h3>120</h3>
+        <p>Users</p>
+      </div>
+
+      <div class="box">
+        <h3>300</h3>
+        <p>Calories</p>
+      </div>
+
+      <div class="box">
+        <h3>80</h3>
+        <p>Workouts</p>
+      </div>
+
+    </div>
+
+    <p class="quote">
+      "Push yourself, because no one else is going to do it for you."
+    </p>
+
+  </section>
+
+  <!-- Modern Footer -->
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <!-- Left -->
+      <div class="footer-box">
+        <h2>FitLife</h2>
+
+        <p>
+          Smart Nutrition & Healthy Lifestyle 💚
+        </p>
+
+        <p class="status">
+          🟢 Healthy System Active
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+
+        <a href="home.html">Home</a>
+        <a href="../login/index.html">Profile</a>
+        <a href="../dashboard/index.html">Dashboard</a>
+        <a href="../features/BMI.html">BMI</a>
+      </div>
+
+      <!-- Support -->
+      <div class="footer-box">
+
+        <h3>Support</h3>
+
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+        <a href="#">Help Center</a>
+
+        <a class="mail" href="mailto:fitlifenutrition6@gmail.com">
+          📧 fitlifenutrition6@gmail.com
+        </a>
+      </div>
+
+
+      <!-- Social -->
+      <div class="footer-box">
+        <h3>Social Media</h3>
+
+        <a href="https://www.instagram.com/fitlife_healthh/" target="_blank" rel="noopener noreferrer">
+          📸 Instagram
+        </a>
+
+        <a href="https://www.linkedin.com/" target="_blank">
+          💼 LinkedIn
+        </a>
+
+        <a href="https://github.com/" target="_blank">
+          💻 GitHub
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+      <p>© 2026 FitLife. All Rights Reserved.</p>
+    </div>
+
+  </footer>
+
+  <script src="../storagee.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
